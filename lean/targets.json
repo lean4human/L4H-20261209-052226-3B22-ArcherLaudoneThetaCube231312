@@ -24,6 +24,30 @@
           "value": "该公式对所有排列长度给出固定点规避计数，并为两类模式导出同一个三阶线性递推。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty permutation contributes the constant term one. The patterns cannot occur below size three, and permutations with period one are included in the third-iterate fixed set.",
+        "correspondence": {
+          "conclusion": "For each of 231 and 312, the formal series multiplied by 1 − X − X² − 2X³ equals 1.",
+          "correspondence": "List.Perm gives the permutation domain, the monotone rank map and Sublist give classical containment, and three applications of the cycle-flattening function encode θ³. PowerSeries.mk records the exact finite counts.",
+          "definitions": "The fundamental bijection flattens disjoint cycles with their maxima first in increasing order of those maxima. Avoidance is classical subsequence avoidance. The series is the size-indexed ordinary generating function.",
+          "hypotheses": "Each host word represents a permutation of [n] with n a natural number. Classical avoidance is imposed on the starting word, which returns to itself after three iterations.",
+          "reviewer": "site-review-4KIQr7whXhQpYjTLCGiZWJEFqH4Xk9COETcQNNFOk5Y",
+          "scope": "This registration covers the first displayed formula of Conjecture 5.6 for k = 3 and both stated patterns. The general rationality claim and the formulas for k = 4 and k = 5 are separate source clauses outside this registered scope.",
+          "source_statement": "Archer and Laudone, Pattern avoidance and the fundamental bijection, arXiv:2407.06338v1, §5, printed p. 19, first displayed formula of Conjecture 5.6. The definitions are in §2, p. 2 and §5, p. 15."
+        },
+        "dependencies": "Archer–Laudone v1 §2, §5 and Conjecture 5.6 supply the mathematical definitions and formula. Lean uses Mathlib finite set cardinality and formal power series. The source formulation can be elaborated independently of the later TrureTuring proof.",
+        "domains": "Natural sizes n ≥ 0, one-line permutations of [n], both classical patterns 231 and 312, and the formal series ring with integer coefficients.",
+        "evidence": {
+          "audit_sha256": "97ae0dc88f54b41875f28121fe38d81dc33371e7b199cdbc20fa1d5f8c1357b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "03eca707bcaa16d195598f920978ed0eca43fe9d93744e7ac940166e4111e00f"
+        },
+        "nonvacuity": "For each size the identity word satisfies both avoidance and fixedness. At size three there are five fixed avoiders for each pattern.",
+        "preparer": "site-publication-e94ed6a54081d7abd89851d37123dfa6bd544932",
+        "reviewer": "site-review-4KIQr7whXhQpYjTLCGiZWJEFqH4Xk9COETcQNNFOk5Y",
+        "source_sha256": "ffd1e8044146c187af3c55cdfffda06e9473e891216e0d5d1e03b061b9d21418",
+        "target_digest": "44e8e76dca7c893458bc8b7e2287fa35660dc088280c427cae52fa2198435778"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "e94ed6a54081d7abd89851d37123dfa6bd544932",
         "sha256": "ffd1e8044146c187af3c55cdfffda06e9473e891216e0d5d1e03b061b9d21418"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44e8e76dca7c893458bc8b7e2287fa35660dc088280c427cae52fa2198435778"
     }
   }

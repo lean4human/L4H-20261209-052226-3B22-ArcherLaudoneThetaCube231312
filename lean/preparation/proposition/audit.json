@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the sole list permuting the empty range is []. At n = 1 and n = 2 every permutation avoids both length-three patterns.",
+      "clause": "permutation-and-pattern-domain",
+      "conclusion": "The coefficient counts each admissible permutation once, since the one-line word determines the permutation and set cardinality has no multiplicities.",
+      "definitions": "List.range’ 1 n enumerates the n consecutive labels from 1 to n. A List.Perm of it gives exactly the possible one-line encodings of S_n.",
+      "dependencies": "Section 2, p. 2 gives the one-line permutation convention and §5, p. 15 defines the fixed-avoider sets. The Lean encoding uses Mathlib list ranges and List.Perm.",
+      "hypotheses": "A list must contain each of the labels 1 through n exactly once. The surrounding fixedAvoiders predicate adds the source requirements of avoidance and fixedness.",
+      "nonvacuity": "The identity word is available for every n. It avoids both patterns, each of which contains a descent and stays unchanged when all singleton cycles are flattened.",
+      "quantifiers": "The coefficient index runs through every natural n. The concluding membership binder ranges separately over both pattern lists.",
+      "scope_and_credit": "Archer and Laudone use S_n and the two patterns in Conjecture 5.6. The choice of one-line lists preserves those domains in the third-iterate formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No three-element sublist exists below size three. At size three each tested pattern contains itself by taking its three entries in order.",
+      "clause": "classical-avoidance",
+      "conclusion": "In fixedAvoiders, the negated contains predicate is applied to the initial p. The definition permits intermediate iterates to contain the pattern, as in §5.",
+      "definitions": "The inequalities give x 1 < x 2 < x 3. Mapping 231 or 312 by x gives the three entries in pattern order, and Sublist supplies strictly increasing positions.",
+      "dependencies": "The rank test is the one in §2, printed p. 2. Section 5, printed p. 15 places classical avoidance on the permutations counted by the fixed-by-k set.",
+      "hypotheses": "The host word is a permutation of [n], so its entries are distinct. The pattern lists each use ranks 1, 2 and 3 once, and membership of those chosen values follows from Sublist.",
+      "nonvacuity": "For example, the identity word 123 avoids both patterns, and 231 is excluded when testing avoidance of 231 even though its third iterate fixes it.",
+      "quantifiers": "An occurrence exists exactly when there are three increasing positions whose entries have the indicated ranks. Negation of the existential excludes every such triple.",
+      "scope_and_credit": "This is Archer and Laudone’s classical subsequence avoidance from §2 applied to the fixed-order counts of §5. Conjecture 4.5 counts avoidance throughout successive iterates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty input has no cycles and maps to itself. A singleton cycle is included once, because the next step already returns to its leader.",
+      "clause": "fundamental-bijection-and-third-iterate",
+      "conclusion": "The result is the paper’s standard cycle flattening. At Target.lean line 30, Function.iterate composes it three times and requires equality with the original word.",
+      "definitions": "image reads the one-line value at the label’s zero-based position. cycleFrom prepends its starting label and follows image up to the first return, which occurs within the length bound. Filtering keeps exactly the maximum of each cycle and flatMap erases the separators.",
+      "dependencies": "The cycle convention and bijection are in §2, p. 2. The action and its fixedness condition are specified in §5, p. 15 and encoded using Function.iterate.",
+      "hypotheses": "A valid permutation stays within its label range and returns to the starting label in at most n steps. Flattened disjoint cycles use each label once, so the next iteration is again a valid permutation.",
+      "nonvacuity": "The map acts nontrivially even on small inputs: 231, 312 and 321 form a three-cycle under theta. All identity words are fixed from the first iterate.",
+      "quantifiers": "The leader test scans all labels of p. For each label it checks every entry of that label’s cycle, and the fixed-point equation is evaluated for each candidate p.",
+      "scope_and_credit": "Archer and Laudone use the fundamental bijection and its third iterate in the selected formula. This includes the permutations already fixed by one application.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty permutation avoids both patterns and is fixed. Degree zero is consequently one, with the degree-one and degree-two counts one and two.",
+      "clause": "coefficient-counts-and-empty-permutation",
+      "conclusion": "The resulting PowerSeries ℤ is the ordinary generating series defined in §5 over all sizes, with the coefficient of x^n equal to the intended number.",
+      "definitions": "The coefficient is the Set.ncard of the set cut out by List.Perm, classical avoidance and theta iterated three times. The natural count is cast into the integer coefficient ring.",
+      "dependencies": "The series indexed from zero is in §5, p. 15. Mathlib PowerSeries.mk and Set.ncard provide the coefficient construction and the finite cardinalities.",
+      "hypotheses": "Each counted set is finite because it is a subset of the finite set of permutations of the fixed range [n]. The cardinality therefore represents the ordinary finite count.",
+      "nonvacuity": "Every degree has admissible lists, for instance the identity word. At degree two the identity and transposition give two distinct admissible lists.",
+      "quantifiers": "PowerSeries.mk uses the cardinality at every natural coefficient index, starting at zero, separately for each of the two chosen patterns.",
+      "scope_and_credit": "The degree-zero convention and all-size generating series follow Archer and Laudone’s definition. The later Lean proof evaluates the same coefficients for both patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero gives one. The first positive degrees give coefficients one and two, and for n ≥ 3 the identity yields f_n = f_(n−1) + f_(n−2) + 2f_(n−3).",
+      "clause": "exact-third-iterate-identity-for-both-patterns",
+      "conclusion": "Multiplication by that unit turns the reciprocal formula into the frozen product identity. The equation fixes both generating series explicitly and implies that they coincide.",
+      "definitions": "X is the series indeterminate. The multiplier is exactly 1 − X − X² − 2X³, and the constant series on the right is 1.",
+      "dependencies": "The first displayed formula of Conjecture 5.6 on printed p. 19 supplies the polynomial. Mathlib formal series operations implement the product and equality.",
+      "hypotheses": "The series lie in ℤ[[X]]. Constant coefficient 1 makes the displayed denominator a unit there, so the quotient determines a unique formal power series.",
+      "nonvacuity": "Both pattern lists inhabit the binder, and each has a nonempty class of fixed avoiders in every degree. The cubic coefficient and the two initial coefficients are fixed by the source formula.",
+      "quantifiers": "The universal binder requires the stated identity for each member of the two-element set {[2,3,1], [3,1,2]}. Equality of formal series fixes every coefficient.",
+      "scope_and_credit": "This registration covers the first displayed formula of Conjecture 5.6 for k = 3 and both stated patterns. The general rationality claim and the formulas for k = 4 and k = 5 are separate source clauses outside this registered scope. Kassie Archer and Robert P. Laudone proposed the formula in arXiv:2407.06338v1 (8 July 2024), §5, printed p. 19. TrureTuring later proved this formula for both patterns in ThetaCube.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "03eca707bcaa16d195598f920978ed0eca43fe9d93744e7ac940166e4111e00f",
+  "repository": "lean4human/L4H-20261209-052226-3B22-ArcherLaudoneThetaCube231312",
+  "reviewer_operation": "site-review-4KIQr7whXhQpYjTLCGiZWJEFqH4Xk9COETcQNNFOk5Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The registration selects the first displayed equality of Conjecture 5.6 on printed p. 19 in Archer–Laudone arXiv:2407.06338v1. The clauses cover both patterns, all sizes from degree zero, the classical avoidance of the initial permutation, three applications of the fundamental bijection as defined on p. 2, and the power series on p. 15 with exactly the displayed reciprocal denominator. Multiplication by a unit is equivalent to the quotient, so the exact series identity is preserved. The English and Chinese publication statements describe this same formula. This registration covers the first displayed formula of Conjecture 5.6 for k = 3 and both stated patterns. The general rationality claim and the formulas for k = 4 and k = 5 are separate source clauses outside this registered scope. Kassie Archer and Robert P. Laudone proposed the formula in arXiv:2407.06338v1 (8 July 2024), §5, printed p. 19. TrureTuring later proved this formula for both patterns in ThetaCube.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+  "source_digest": "ffd1e8044146c187af3c55cdfffda06e9473e891216e0d5d1e03b061b9d21418",
+  "target_id": "proposition"
+}
