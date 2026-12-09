@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-052226-3B22-ArcherLaudoneThetaCube231312",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each pattern $\\sigma\\in\\{231,312\\}$ and $n\\ge 0$, let $f_n^3(\\sigma)$ count permutations $\\pi$ of $[n]$ that avoid $\\sigma$ and satisfy $\\theta^3(\\pi)=\\pi$. Set $F_\\sigma^3(x)=\\sum_{n\\ge 0} f_n^3(\\sigma)x^n$. Prove the identity for both patterns.\n\n$$F_\\sigma^3(x)=\\frac{1}{1-x-x^2-2x^3}.$$",
+          "title": "Archer–Laudone Conjecture 5.6 on 231- and 312-avoiders fixed by the third iterate",
+          "value": "The formula enumerates these fixed avoiders at every size and yields the same order-three linear recurrence for the two pattern classes."
+        },
+        "zh": {
+          "statement": "对每个模式 $\\sigma\\in\\{231,312\\}$ 和每个 $n\\ge 0$，令 $f_n^3(\\sigma)$ 为 $[n]$ 上规避 $\\sigma$ 且满足 $\\theta^3(\\pi)=\\pi$ 的排列 $\\pi$ 的个数。令 $F_\\sigma^3(x)=\\sum_{n\\ge 0} f_n^3(\\sigma)x^n$。证明两种模式都满足下式。\n\n$$F_\\sigma^3(x)=\\frac{1}{1-x-x^2-2x^3}.$$",
+          "title": "Archer–Laudone 猜想 5.6 的三次迭代公式（模式 231 和 312）",
+          "value": "该公式对所有排列长度给出固定点规避计数，并为两类模式导出同一个三阶线性递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Robert P. Laudone"
+        ],
+        "locator": "Section 5, p. 19, Conjecture 5.6, the displayed formula for the third iterate for both 231 and 312.",
+        "path": "README.md",
+        "prior_credit": "Archer and Laudone conjectured the formula in their 2024 preprint. The TrureTuring declaration D5.S3.Combinatorics.FundamentalBijection.ThetaCube.result at 837f9c718ae0607cf45876459311ba4677717d22 proves it for both patterns by classifying the sum-indecomposable fixed avoiders and counting their direct sums.",
+        "revision": "e94ed6a54081d7abd89851d37123dfa6bd544932",
+        "sha256": "ffd1e8044146c187af3c55cdfffda06e9473e891216e0d5d1e03b061b9d21418"
+      },
+      "state": "preparing",
+      "target_digest": "44e8e76dca7c893458bc8b7e2287fa35660dc088280c427cae52fa2198435778"
+    }
+  }
 }
